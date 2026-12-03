@@ -189,19 +189,29 @@ function newFacts(update: LiveUpdate, state: LiveState): Sentence[] {
     );
   }
 
-  if (update.bombs > 0 || update.flipped >= FLIP_WORTH_SAYING) {
-    const bombs =
-      update.bombs > 0 ? `${plural(update.bombs, "bomb")} go off, ` : "";
+  const bombs = update.bombs;
+  const flips = update.flipped >= FLIP_WORTH_SAYING ? update.flipped : 0;
+  if (bombs > 0 && flips > 0)
     facts.push(
       pick(v, [
-        `${bombs}${plural(update.flipped, "square")} change color.`.replace(
-          /^./,
-          (c) => c.toUpperCase(),
-        ),
-        `Squares are turning: ${bombs}${update.flipped} flipped since we last looked.`,
+        `Boom! ${plural(bombs, "bomb")} and ${plural(flips, "square")} flipped to the other color.`,
+        `Chaos on the board: ${plural(flips, "square")} change color and ${plural(bombs, "bomb")} go off.`,
       ]),
     );
-  }
+  else if (bombs > 0)
+    facts.push(
+      pick(v, [
+        `Boom! ${bombs === 1 ? "A bomb goes" : `${bombs} bombs go`} off.`,
+        `The bombs are flying, ${bombs} of them since we last looked.`,
+      ]),
+    );
+  else if (flips > 0)
+    facts.push(
+      pick(v, [
+        `${flips} squares change color.`,
+        `Squares are turning: ${flips} flipped since we last looked.`,
+      ]),
+    );
   return facts.slice(0, 2);
 }
 
