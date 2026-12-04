@@ -6,6 +6,7 @@ Where the numbers come from: Langfuse project `My Project` (US cloud), session (
 Game: `r01-s26` (red `Bot 8` vs blue `Bot 10`, Bot 8 wins 187-184). Voice: `Puck`. Persona: `Max`.
 
 These are the numbers for the voice I ship (Puck), from one full broadcast at 1x, pre-game show to wrap-up, on 2026-12-04.
+A second full Puck broadcast of the same game, in my new Langfuse project for this module (`cmx9ers4i040pad0jbt1j1z5m`, trace `650d10e1e36fd0c9ac4b993e95c5ae5e`), came out close: 17 lines, $0.1718, 902 ms average latency, 144.2 s of audio. So the cost of one game is stable at about $0.17 to $0.18.
 
 | Number                                   | Value    | Where I found it                                                              |
 | ---------------------------------------- | -------- | ----------------------------------------------------------------------------- |
